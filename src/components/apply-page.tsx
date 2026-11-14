@@ -43,15 +43,8 @@ export function ApplyPage({ locale, copy: dictionary, course }: ApplyPageProps) 
         </div>
 
         <p
-          className="hero-rise mt-6 max-w-xl text-base leading-relaxed text-ink/70 sm:text-lg"
+          className="hero-rise mt-6 max-w-xl text-sm leading-relaxed text-ink/60"
           style={{ animationDelay: "0.16s" }}
-        >
-          {copy.intro}
-        </p>
-
-        <p
-          className="hero-rise mt-3 max-w-xl text-sm leading-relaxed text-ink/60"
-          style={{ animationDelay: "0.2s" }}
         >
           {copy.privateTraining.text}{" "}
           <TrackedAnchor

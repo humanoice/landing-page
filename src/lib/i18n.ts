@@ -397,15 +397,12 @@ const en = {
   },
   apply: {
     title: "Apply",
-    description:
-      "Tell us about yourself, choose the track, we'll confirm you a seat in a few days.",
+    description: "Apply the class, start your humanoid and physical AI journey",
     home: "Home",
     eyebrow: "// Application",
     heading: ["Book a", "seat."],
     sticker: "~2 min",
-    intro:
-      "Tell us about yourself, choose the track, we'll confirm you a seat in a few days.",
-    /** B2B escape hatch under the intro — private training never goes through this form. */
+    /** B2B escape hatch under the heading — private training never goes through this form. */
     privateTraining: {
       text: "Private training for your team, school, or kids?",
       link: "Talk to us on LINE",
@@ -998,14 +995,11 @@ const th: Dictionary = {
   },
   apply: {
     title: "สมัครเรียน",
-    description:
-      "บอกเราเกี่ยวกับตัวคุณ เลือกรอบที่อยากเรียน แล้วเราจะยืนยันที่นั่งทางไลน์",
+    description: "สมัครเรียน แล้วเริ่มต้นเส้นทางสายฮิวแมนนอยด์และ physical AI ได้เลย",
     home: "หน้าแรก",
     eyebrow: "// ใบสมัคร",
     heading: ["จอง", "ที่นั่ง"],
     sticker: "~2 นาที",
-    intro:
-      "ทำความรู้จักกันหน่อย เลือกคอร์สที่คุณสนใจ แล้วเราจะติดต่อกลับเพื่อยืนยันที่นั่ง",
     privateTraining: {
       text: "อยากได้คลาสส่วนตัวสำหรับทีม โรงเรียน หรือลูก ๆ?",
       link: "ทักไลน์คุยกัน",
