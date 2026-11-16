@@ -83,7 +83,7 @@ export function HeroReel({ alt, className = "" }: HeroReelProps) {
         playsInline
         disablePictureInPicture
         aria-label={alt}
-        src="/hero-loop.mp4"
+        src="/hero-loop2.mp4"
       />
 
       {waiting && (

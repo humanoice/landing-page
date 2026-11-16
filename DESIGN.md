@@ -169,7 +169,7 @@ Tailwind's default 4px scale; no custom spacing tokens.
 | **Radial glow** | Inline `radial-gradient` | Hero: yellow 22% core · Ink sections (`InkAtmosphere`): coral 18% |
 | **Floating shapes** | Outlined circle (`border-yellow-main/25`) and pill (`border-cream/15`), 2px, `.float`. The circle is `CursorCircle`: it trails the mouse across the header and drifts home on leave (mouse only, still under reduced motion) | Hero, education header |
 
-- The hero field is flat crimson with the grid, glow, dots and floating outlines. Its one piece of media is the **bench window** (`HeroReel`): a 9:16 loop of real workshop footage (`/hero-loop.mp4`, poster `/hero-loop-poster.webp`) in a 3px ink frame with a 12px yellow shadow. It stands straight because it's evidence, not a sticker.
+- The hero field is flat crimson with the grid, glow, dots and floating outlines. Its one piece of media is the **bench window** (`HeroReel`): a 9:16 loop of real workshop footage (`/hero-loop2.mp4`, poster `/hero-loop-poster.webp`) in a 3px ink frame with a 12px yellow shadow. It stands straight because it's evidence, not a sticker.
 - Gradients are never used as decoration. The radial glows are atmosphere; scrims are legibility.
 - Photography is warm and real: team portraits (`public/team/`, square crops), the footer bench shot (`roboparty-background.webp`). There's no illustration on the site today.
 - **Kit robot** (`robot-rp0.jpeg`, the "own one" section on ink): a studio shot on black, no frame. It stands bottom-right on the section floor with `mix-blend-lighten`, so its black backdrop becomes the ink ground, and a mask feathers its left, right and top edges. Below `lg` a spacer under the CTA gives it room to stand. Reuse this for any product cut-out shot on black.
