@@ -507,8 +507,8 @@ const en = {
       company: "Company",
       companyHint: "Your company pays",
       individualNote: "Receipt details are optional — fill them in if you'd like the receipt in your name.",
-      companyNote:
-        "A company deducts 3% withholding tax at source, so you transfer 97% and send us the withholding tax certificate (50 ทวิ).",
+      withholdingLabel: "Deduct 3% withholding tax",
+      withholdingNote: "Please send us the withholding tax certificate (50 ทวิ).",
       fields: {
         individual: {
           name: "Full name on the receipt",
@@ -1096,8 +1096,8 @@ const th: Dictionary = {
       company: "นิติบุคคล",
       companyHint: "บริษัทเป็นผู้ชำระ",
       individualNote: "ข้อมูลใบเสร็จไม่บังคับ กรอกไว้ถ้าต้องการใบเสร็จในชื่อของคุณ",
-      companyNote:
-        "นิติบุคคลหักภาษี ณ ที่จ่าย 3% จึงโอนเพียง 97% ของค่าเรียน และรบกวนส่งหนังสือรับรองหัก ณ ที่จ่าย (50 ทวิ) ให้เราด้วยนะ",
+      withholdingLabel: "หักภาษี ณ ที่จ่าย 3%",
+      withholdingNote: "รบกวนส่งหนังสือรับรองการหักภาษี ณ ที่จ่าย (50 ทวิ) ให้เราด้วยนะ",
       fields: {
         individual: {
           name: "ชื่อ-นามสกุลบนใบเสร็จ",

@@ -21,9 +21,7 @@ export const BANK = {
 } as const;
 
 /**
- * Thai withholding tax on a service fee. A company paying us deducts it at
- * source and remits it to the Revenue Department itself, so what reaches the
- * account is 97% — and that is the figure the slip has to show.
+ * Thai withholding tax rate used when a company deducts it at source.
  */
 const WITHHOLDING_RATE = 0.03;
 
@@ -86,17 +84,17 @@ export type Bill = {
 };
 
 /**
- * The whole sum, in order: bundle off the list, code off the rest, withholding
- * on the net. The form's live preview and the stored payment both come from here.
+ * The whole sum, in order: bundle off the list, code off the rest, optional
+ * withholding on the net. The preview and the stored payment both come from here.
  */
 export function bill(
   priceThb: number,
   payerType: PayerType,
-  { bundle, codePercent }: { bundle: boolean; codePercent: number | null },
+  { bundle, codePercent, withholdTax = true }: { bundle: boolean; codePercent: number | null; withholdTax?: boolean },
 ): Bill {
   const bundleThb = bundle ? discountAmount(priceThb, BUNDLE_PERCENT) : 0;
   const discountThb = codePercent ? discountAmount(priceThb - bundleThb, codePercent) : 0;
-  const withholdingThb = withholding(priceThb - bundleThb - discountThb, payerType);
+  const withholdingThb = withholdTax ? withholding(priceThb - bundleThb - discountThb, payerType) : 0;
   return {
     priceThb,
     bundleThb,

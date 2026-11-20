@@ -37,7 +37,7 @@ export type RevenueRecord = {
   /** Off for the code, on what the bundle left — the row's discount_thb less the bundle. */
   discount_thb: number;
   discount_code: string | null;
-  /** 0 for an individual; 3% of the net for a company. The slip showed the difference. */
+  /** 3% of the net when deducted at source, otherwise 0. */
   withholding_thb: number;
 };
 

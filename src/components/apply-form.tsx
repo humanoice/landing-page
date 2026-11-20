@@ -54,7 +54,7 @@ const INITIAL: ApplyState = { status: "idle" };
 /** Everything the applicant types. The runs they pick live in their own state — a lookup never touches those. */
 type FormValues = Omit<ApplyValues, "courses">;
 type ChipField = "languages" | "programmingLanguages" | "skills";
-type TextName = Exclude<keyof FormValues, ChipField | "payerType">;
+type TextName = Exclude<keyof FormValues, ChipField | "payerType" | "withholdTax">;
 
 const EMPTY: FormValues = {
   firstName: "",
@@ -71,6 +71,7 @@ const EMPTY: FormValues = {
   programmingLanguages: [],
   skills: [],
   payerType: "",
+  withholdTax: true,
   receiptName: "",
   receiptTaxId: "",
   receiptAddress: "",
@@ -503,9 +504,33 @@ export function ApplyForm({ locale, copy, courses, preselected }: ApplyFormProps
 
           {payer && (
             <div className="mt-6">
-              <p className="text-sm leading-relaxed text-ink/60">
-                {payer === "company" ? copy.payer.companyNote : copy.payer.individualNote}
-              </p>
+              {payer === "company" ? (
+                <>
+                  <label className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 text-sm font-semibold">
+                    <input
+                      type="checkbox"
+                      name="withholdTax"
+                      value="true"
+                      checked={values.withholdTax}
+                      onChange={(event) => {
+                        const withholdTax = event.currentTarget.checked;
+                        setValues((current) => ({ ...current, withholdTax }));
+                      }}
+                      aria-describedby={values.withholdTax ? "withholding-note" : undefined}
+                      className="size-5 shrink-0 accent-crimson focus-visible:ring-4 focus-visible:ring-yellow-main/60"
+                    />
+                    {copy.payer.withholdingLabel}
+                  </label>
+                  <input type="hidden" name="withholdTax" value="false" />
+                  {values.withholdTax && (
+                    <p id="withholding-note" className="text-sm leading-relaxed text-ink/60">
+                      {copy.payer.withholdingNote}
+                    </p>
+                  )}
+                </>
+              ) : (
+                <p className="text-sm leading-relaxed text-ink/60">{copy.payer.individualNote}</p>
+              )}
               <div className="mt-5 grid gap-5 sm:grid-cols-2">
                 <TextField
                   name="receiptName"
@@ -566,6 +591,7 @@ export function ApplyForm({ locale, copy, courses, preselected }: ApplyFormProps
             picked={picked}
             courses={courses}
             payer={payer}
+            withholdTax={values.withholdTax}
             discount={refused ? null : appliedDiscount(discount)}
           />
         </Section>
@@ -751,6 +777,7 @@ type AmountPreviewProps = {
   picked: number[];
   courses: CourseOption[];
   payer: PayerType | null;
+  withholdTax: boolean;
   /** A code the server has accepted; null = none. */
   discount: { code: string; percent: number } | null;
 };
@@ -759,7 +786,7 @@ type AmountPreviewProps = {
  * What the transfer will be, live, so nobody meets the number for the first
  * time on the payment step. Same arithmetic the action stores (src/lib/payment.ts).
  */
-function AmountPreview({ copy, unit, picked, courses, payer, discount }: AmountPreviewProps) {
+function AmountPreview({ copy, unit, picked, courses, payer, withholdTax, discount }: AmountPreviewProps) {
   const runs = courses.filter((course) => picked.includes(course.id));
 
   if (runs.length === 0) {
@@ -776,6 +803,7 @@ function AmountPreview({ copy, unit, picked, courses, payer, discount }: AmountP
     {
       bundle: isBundle(runs.map((run) => run.trackNo)),
       codePercent: discount?.percent ?? null,
+      withholdTax,
     },
   );
 

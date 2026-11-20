@@ -50,6 +50,7 @@ export type ApplyValues = {
   skills: string[];
   /** "" while they haven't picked. */
   payerType: PayerType | "";
+  withholdTax: boolean;
   receiptName: string;
   receiptTaxId: string;
   receiptAddress: string;
@@ -62,11 +63,11 @@ export type ApplyValues = {
 /**
  * What a returning applicant gets handed back: everything they told us last time
  * except their email (they just typed it), the runs (they pick those fresh) and
- * the receipt details and discount code (those belong to a payment, not a person).
+ * payment choices and receipt details (those belong to a payment, not a person).
  */
 export type ApplyPrefill = Omit<
   ApplyValues,
-  "email" | "courses" | "payerType" | "receiptName" | "receiptTaxId" | "receiptAddress" | "discountCode"
+  "email" | "courses" | "payerType" | "withholdTax" | "receiptName" | "receiptTaxId" | "receiptAddress" | "discountCode"
 >;
 
 /** Keys into i18n `apply.errors` — the action stays locale-agnostic. */
@@ -211,6 +212,8 @@ export async function submitApplication(_prev: ApplyState, formData: FormData): 
     programmingLanguages: picks(formData, "programmingLanguages", PROGRAMMING_LANGUAGES),
     skills: picks(formData, "skills", SKILLS),
     payerType: payerTypeOf(text(formData, "payerType")),
+    // The checked box comes before the hidden fallback. Older forms omit both and keep the default.
+    withholdTax: formData.get("withholdTax") !== "false",
     receiptName: text(formData, "receiptName"),
     receiptTaxId: text(formData, "receiptTaxId"),
     receiptAddress: text(formData, "receiptAddress", MAX_ADDRESS),
@@ -413,7 +416,11 @@ export async function submitApplication(_prev: ApplyState, formData: FormData): 
     const { priceThb, bundleThb, discountThb, withholdingThb, dueThb } = bill(
       unpaid.reduce((sum, run) => sum + run.price_thb, 0),
       payerType,
-      { bundle: isBundle(unpaid.map((run) => run.track_no)), codePercent: discount?.percent ?? null },
+      {
+        bundle: isBundle(unpaid.map((run) => run.track_no)),
+        codePercent: discount?.percent ?? null,
+        withholdTax: values.withholdTax,
+      },
     );
 
     // The payment and the seats it covers, in one statement. A re-submit (page
