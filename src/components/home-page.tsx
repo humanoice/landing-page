@@ -1,3 +1,4 @@
+import { Clients } from "@/components/clients";
 import { Curriculum } from "@/components/curriculum";
 import { Education } from "@/components/education";
 import { Faq } from "@/components/faq";
@@ -19,6 +20,7 @@ export function HomePage({ locale, copy }: HomePageProps) {
       <Navbar locale={locale} copy={copy} />
       <main>
         <Hero locale={locale} copy={copy.hero} />
+        <Clients copy={copy.clients} />
         <Curriculum locale={locale} copy={copy.curriculum} />
         <Education locale={locale} copy={copy.education} />
         <Testimonials copy={copy.testimonials} />
