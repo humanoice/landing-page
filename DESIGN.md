@@ -63,7 +63,7 @@ In classes use the Tailwind names (`bg-crimson`, `text-ink/70`). In inline style
 | `::selection` | yellow background, ink text |
 
 ### Usage rules
-- **Section rhythm:** sections alternate so the page reads as stacked paper. Home runs crimson hero → cream courses → cream-deep education → cream testimonials → ink partners → cream FAQ → footer (ink ticker → photo CTA on ink → crimson bottom bar).
+- **Section rhythm:** sections alternate so the page reads as stacked paper. Home runs crimson hero → ink clients → cream courses → cream-deep education → cream testimonials → ink partners → cream FAQ → footer (ink ticker → photo CTA on ink → crimson bottom bar).
 - **At most two background colours** per screen region.
 - **Accent rotation:** rows rotate their shadow colour **yellow → coral → crimson** (team cards, education cards, "why" cards, FAQ rows). Course and program cards run yellow → coral. Form sections run yellow → coral → yellow.
 - **Featured content inverts:** crimson fill, cream type, yellow accents, yellow shadow (outcome panels).
@@ -164,7 +164,7 @@ Tailwind's default 4px scale; no custom spacing tokens.
 | Pattern | Spec | Where |
 |---|---|---|
 | **Paper grain** | `body::before`: fixed SVG `feTurbulence` film (baseFrequency .85, 3 octaves), `opacity .06`, `mix-blend-mode: overlay` | Everywhere |
-| **Blueprint grid** `.grid-lines` | 1px lines; set `--line` and `--cell` inline (defaults ink 6%, 72px) | Hero and education header: white 7%, 80px · Ink sections (`InkAtmosphere`: partners, kit): white 5%, 72px |
+| **Blueprint grid** `.grid-lines` | 1px lines; set `--line` and `--cell` inline (defaults ink 6%, 72px) | Hero and education header: white 7%, 80px · Ink sections (`InkAtmosphere`: clients, partners, kit): white 5%, 72px |
 | **Dot field** `.dots` | 1.6px dots on a 22px grid; set `--dot` inline | FAQ: ink 7% · Footer: yellow 25% at `opacity-30` · Hero accent patch: yellow 40% at `opacity-40` |
 | **Radial glow** | Inline `radial-gradient` | Hero: yellow 22% core · Ink sections (`InkAtmosphere`): coral 18% |
 | **Floating shapes** | Outlined circle (`border-yellow-main/25`) and pill (`border-cream/15`), 2px, `.float`. The circle is `CursorCircle`: it trails the mouse across the header and drifts home on leave (mouse only, still under reduced motion) | Hero, education header |
@@ -300,6 +300,7 @@ Every CTA that leads to `/apply` or LINE goes through `TrackedLink` / `TrackedAn
 - **Hero:** eyebrow, two-line masked headline, lead, Apply CTA plus a secondary LINE CTA; bench window on the right.
 - **Track card:** class photo bleeding to the edges, icon badge, kicker, name, MetaPill, blurb, dashed rule, `SyllabusList`, CTA pinned to the bottom.
 - **Team card:** square photo Card with a numbered accent chip, LinkedIn IconButton, name, mono role in crimson, blurb.
+- **Clients:** heading left, bare client logos right (stacked below `xl`) on ink (`InkAtmosphere`), right under the header on home and `/about` — brand colours, no cards, sized by eye to equal weight.
 - **Testimonial card:** white Card with an accent quote Badge (`“`), the quote (kept in Thai on every locale, `lang="th"`), a dashed rule, then a 56px photo badge and the name.
 - **Partner cards:** cream partner Card on ink.
 - **Footer:** mission ticker, photo CTA (scrim, LINE QR, location eyebrow, closer headline), bottom bar (lockup, nav, social marks, copyright).

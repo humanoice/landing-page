@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Clients } from "@/components/clients";
 import { Navbar } from "@/components/navbar";
 import { SiteFooter } from "@/components/site-footer";
 import { Team } from "@/components/team";
@@ -68,6 +69,9 @@ export function AboutPage({ locale, copy }: AboutPageProps) {
             </dl>
           </div>
         </section>
+
+        {/* ---------- Clients ---------- */}
+        <Clients copy={copy.clients} />
 
         {/* ---------- Team ---------- */}
         <Team copy={copy.team} />

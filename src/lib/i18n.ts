@@ -123,6 +123,12 @@ const en = {
       "Senior product manager who loves putting AI to work in the real world. Now studying for a master's in Medical Robotics at Mahidol University.",
     ],
   },
+  /** Client names and logos live in clients.tsx. */
+  clients: {
+    eyebrow: "// Portfolio",
+    title: "Our",
+    highlight: "clients",
+  },
   /** Section chrome only — the quotes stay in Thai on every locale, so they live with the names and photos in testimonials.tsx. */
   testimonials: {
     eyebrow: "// Testimonials",
@@ -756,6 +762,11 @@ const th: Dictionary = {
       "วิศวกรคอมพิวเตอร์ประสบการณ์หลากหลาย มีประสบการณ์สอนเขียน Web, AI, Blockchain 4 ปี เคยเข้าร่วมค่ายโอลิมปิกวิชาการคอมพิวเตอร์ที่มหาวิทยาลัยขอนแก่น ปัจจุบันทำงานด้าน AI และเทคโนโลยีเนิร์ดๆ",
       "ผู้จัดการผลิตภัณฑ์อาวุโสที่สนุกกับการเอา AI มาใช้ในโลกจริง ปัจจุบันเรียนต่อปริญญาโทที่มหาวิทยาลัยมหิดล ด้าน Medical Robotics",
     ],
+  },
+  clients: {
+    eyebrow: "// ผลงาน",
+    title: "ลูกค้า",
+    highlight: "ของเรา",
   },
   testimonials: {
     eyebrow: "// เสียงจากผู้เรียน",
